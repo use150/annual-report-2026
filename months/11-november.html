@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>十一月 · 时光刻痕</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* 十一月：初冬的傍晚，雪后的街道，店里的暖光透出来。室外，照片被风吹得轻轻摆动，雪花慢慢落下。 */
+  body[data-month="11"]{
+    --bg:#2a3a6a; --surface:#fffaf3; --line:#dccbc0;
+    --fg:#ffffff; --fg-dim:#ffffff;
+    --accent:#ffe2a8; --accent-2:#ffe2a8;
+    --slot-ink:#5a6a8a;
+    --tag-bg:rgba(10,16,36,.55);
+    --text-shadow:0 2px 12px rgba(16,12,30,.7);
+    --shadow-soft:0 8px 24px rgba(20,14,40,.35);
+  }
+  .sharpen{ position: absolute; width: var(--zero); height: var(--zero); }
+  .paint{ filter: url(#sharpen); }
+</style>
+</head>
+<body data-month="11">
+<main class="stage">
+  <svg class="sharpen" aria-hidden="true"><filter id="sharpen"><feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.25 0 -0.25 2 -0.25 0 -0.25 0"/></filter></svg>
+  <canvas class="paint" aria-hidden="true"></canvas>
+
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="十一月：雪后的街道，路灯和店里的窗子透出暖光，雪花在落下。一张大照片和三张小照片">
+    <defs>
+      <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4ddd0"/></linearGradient>
+      <filter id="paperShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="4" dy="10" stdDeviation="10" flood-color="#1a1030" flood-opacity=".45"/></filter>
+      <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#1a1030" flood-opacity=".38"/></filter>
+      <!-- 木夹：室内的月份用它把小照片夹在绳上 -->
+      <g id="pin">
+        <rect x="-7" y="-15" width="14" height="27" rx="3" fill="#e0c69e"/>
+        <rect x="-7" y="-15" width="14" height="5" rx="2.5" fill="#b89868"/>
+        <path d="M0 -10V10" stroke="#b89868" stroke-width="1.2"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="month-tag">
+    <svg class="month-tag__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 6l-2-2m2 2 2-2M12 18l-2 2m2-2 2 2"/></svg>
+    <span class="month-tag__num">11</span>
+    <span class="month-tag__text"><span class="month-tag__zh">十一月</span><span class="month-tag__en">November</span></span>
+  </header>
+
+  <section class="caption">
+    <h1 class="caption__title">十一月，<br>街角的灯<em>提前亮了</em></h1>
+    <p class="caption__meta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg>
+      立冬 · 小雪 <span class="caption__dot"></span> −1℃ ~ 7℃
+    </p>
+  </section>
+</main>
+
+<script>window.SCENE_CONFIG = {"seed": 1111, "bg": "../assets/bg/11-november.jpg", "outdoor": true, "particle": "snow", "count": 240, "photoLabel": "十一月 · 把温暖收进口袋", "art": {"sky": "#8aa0d0", "hills": "#e8d0c0", "ground": "#f0f4ff"}, "main": {"x": 390, "y": 640, "tilt": 5}, "small": [{"x": 1150, "y": 560, "tilt": 10}, {"x": 1335, "y": 505, "tilt": 7}, {"x": 1488, "y": 550, "tilt": 11}], "veilBottom": 0.55, "fallback": ["#2a3a6a", "#e8c8a0"]};</script>
+<script src="../assets/bridge.js"></script>
+<script src="../assets/paint.js"></script>
+<script src="../assets/scene.js"></script>
+<script src="../assets/slots.js"></script>
+</body>
+</html>

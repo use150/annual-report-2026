@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>2026 年度总结</title>
+<style>
+  /* 分享版：照片和文字已经固定，不能再修改。可以从一月开始往下滚，也可以用右边的导航直接跳到某个月份。 */
+  *{ box-sizing: border-box; }
+  /* 由整个页面负责滚动，每个月份占满一屏、一屏一停 */
+  html{ height: auto; overflow: auto; scroll-snap-type: y mandatory; }
+  body{ min-height: 100%; background: #0e0b18; color: #fff; font-family: ui-sans-serif, system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .flow{ scroll-snap-type: y mandatory; }
+  .chapter{ position: relative; height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; }
+  .chapter iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .rail{
+    position: fixed; top: 50%; right: 16px; transform: translateY(-50%); z-index: 5;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .rail button{
+    width: 16px; height: 16px; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.6); background: transparent;
+  }
+  .rail button.on{ background: #fff; }
+  /* 配乐开关 */
+  .sound{
+    position: fixed; right: 12px; bottom: 12px; z-index: 6;
+    width: 22px; height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer;
+    color: rgba(255,255,255,.55); opacity: .5; transition: opacity .18s ease, color .18s ease;
+  }
+  .sound:hover, .sound:focus-visible{ opacity: 1; color: #fff; }
+  .sound svg{ width: 100%; height: 100%; }
+  .sound.off{ color: rgba(255,255,255,.3); }
+  .sound.off .wave{ display: none; }
+  .sound.off .slash{ display: block; }
+  .sound .slash{ display: none; }
+  /* 手机竖着拿时，提示把手机横过来 */
+  .rotate-gate{ display: none; }
+  @media (orientation: portrait) and (max-width: 900px){
+    .rotate-gate{
+      display: flex; position: fixed; inset: 0; z-index: 20;
+      flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+      background: radial-gradient(ellipse at 50% 45%, #241c3e, #0a0714 70%);
+      color: #fff; text-align: center; padding: 32px;
+    }
+    .rotate-gate__phone{
+      width: 64px; height: 64px; color: #ffe2a8;
+      animation: tilt 2.4s ease-in-out infinite;
+    }
+    @keyframes tilt{
+      0%, 40%{ transform: rotate(0deg); }
+      60%, 100%{ transform: rotate(-90deg); }
+    }
+    @media (prefers-reduced-motion: reduce){ .rotate-gate__phone{ animation: none; } }
+    .rotate-gate p{ margin: 0; font-family: "KaiTi", "STKaiti", serif; font-size: 20px; letter-spacing: .2em; color: #ffe2a8; }
+    .rotate-gate small{ font-size: 13px; color: rgba(255,255,255,.5); letter-spacing: .1em; }
+    body > .flow, body > .rail, body > .sound{ visibility: hidden; }
+  }
+  .summary{
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 25%, #2c2546, #0e0b18 72%);
+  }
+  .card{ width: min(760px, 86vw); }
+  .card__kicker{ margin: 0; font-family: "KaiTi", "STKaiti", "Songti SC", serif; font-size: 28px; color: #ffe2a8; letter-spacing: .3em; }
+  .card__title{ margin: 8px 0 24px; font-family: "KaiTi", "STKaiti", "Songti SC", serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.3; }
+  .card__text{ margin: 0 0 16px; font-family: "KaiTi", "STKaiti", "Songti SC", serif; font-size: 28px; line-height: 1.8; color: rgba(255,255,255,.86); }
+</style>
+</head>
+<body class="unlocked">
+<div class="rotate-gate" role="status" aria-live="polite">
+  <svg class="rotate-gate__phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="7" y="2" width="10" height="20" rx="2"/>
+    <path d="M11 18h2"/>
+  </svg>
+  <p>请把手机横过来</p>
+  <small>这是一个横版的作品</small>
+</div>
+<main class="flow" id="flow"></main>
+<nav class="rail" id="rail" aria-label="月份导航"></nav>
+<audio id="bgm" loop preload="auto"></audio>
+<button class="sound" id="soundDock" type="button" aria-label="关闭配乐" aria-pressed="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9v6h4l5 4V5L8 9H4Z"/>
+    <g class="wave"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g>
+    <path class="slash" d="M16.5 9.5l5 5m0-5l-5 5"/>
+  </svg>
+</button>
+<script>
+window.SHARE = /*__DATA__*/{};
+</script>
+<script>
+(function(){
+  const S = window.SHARE, IDX = ['main', '0', '1', '2'];
+  const flow = document.getElementById('flow'), rail = document.getElementById('rail');
+  const frames = {}, dots = {}, visible = {};
+
+  /* 封面：名字固定在任何地方都改不了 */
+  const cover = document.createElement('section');
+  cover.className = 'chapter';
+  const cf = document.createElement('iframe');
+  cf.title = '封面';
+  cf.srcdoc = (S.cover || '').replace('小g', S.name || '小g');
+  cover.appendChild(cf);
+  flow.appendChild(cover);
+
+  /* 十二个月份：每个月装在一个 iframe 里，内容直接写在页面上 */
+  S.months.forEach((m, i) => {
+    const month = String(i + 1);
+    const section = document.createElement('section');
+    section.className = 'chapter';
+    const frame = document.createElement('iframe');
+    frame.title = m.title;
+    frame.srcdoc = m.html;
+    section.appendChild(frame);
+    flow.appendChild(section);
+    frames[month] = frame;
+
+    const dot = document.createElement('button');
+    dot.type = 'button'; dot.setAttribute('aria-label', m.title);
+    dot.addEventListener('click', () => section.scrollIntoView({ behavior: 'smooth' }));
+    rail.appendChild(dot);
+    dots[month] = dot;
+  });
+
+  /* 总结页 */
+  const tail = document.createElement('section');
+  tail.className = 'chapter summary';
+  const sm = S.summary || {};
+  tail.innerHTML = '<div class="card"><p class="card__kicker">2026</p><h2 class="card__title"></h2><p class="card__text"></p><p class="card__text"></p></div>';
+  const [title, p1, p2] = tail.querySelectorAll('.card__title, .card__text');
+  title.innerHTML = sm.title || ''; p1.innerHTML = sm.p1 || ''; p2.innerHTML = sm.p2 || '';
+  flow.appendChild(tail);
+  const end = document.createElement('button');
+  end.type = 'button'; end.setAttribute('aria-label', '总结'); end.textContent = '终';
+  end.addEventListener('click', () => tail.scrollIntoView({ behavior: 'smooth' }));
+  rail.appendChild(end); dots.summary = end;
+
+  function setVisible(month, on){
+    if(visible[month] === on) return;
+    visible[month] = on;
+    frames[month].contentWindow.postMessage({ type: 'yb:visible', on }, '*');
+    Object.keys(dots).forEach((k) => dots[k].classList.toggle('on', k === month && on));
+  }
+  const order = Array.from(flow.children);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const i = order.indexOf(en.target);
+      if(i < 0) return;
+      if(i === 0) cf.contentWindow && cf.contentWindow.postMessage({ type: 'yb:visible', on: en.intersectionRatio >= .5 }, '*');
+      else if(i <= S.months.length) setVisible(String(i), en.intersectionRatio >= .5);
+      else dots.summary.classList.toggle('on', en.intersectionRatio >= .5);
+    });
+  }, { threshold: [.5] });
+  order.forEach((c) => io.observe(c));
+
+  /* 月份页面准备好后，把这个月的照片和文字发给它 */
+  addEventListener('message', (e) => {
+    const d = e.data || {}, win = e.source;
+    if(!win || d.type !== 'yb:ready') return;
+    const photos = {};
+    IDX.forEach((idx) => { const p = S.photos[d.month + '/' + idx]; if(p) photos[idx] = p; });
+    win.postMessage({ type: 'yb:photos', photos }, '*');
+    win.postMessage({ type: 'yb:texts', texts: S.texts[d.month] || {} }, '*');
+    win.postMessage({ type: 'yb:visible', on: !!visible[d.month] }, '*');
+  });
+
+  /* 配乐：和初版一样，等第一次滚动或点击时淡入；右下角的小喇叭可以关掉 */
+  (function(){
+    const a = document.getElementById('bgm'), btn = document.getElementById('soundDock');
+    if(!S.audio){ btn.hidden = true; return; }
+    a.src = S.audio;
+    const TARGET = 0.34;
+    let muted = false, started = false, raf = 0;
+    function fade(to, ms){
+      cancelAnimationFrame(raf);
+      const from = a.volume, t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / ms);
+        a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+        if(k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }
+    function paint(){
+      btn.classList.toggle('off', muted);
+      btn.setAttribute('aria-pressed', String(!muted));
+      btn.setAttribute('aria-label', muted ? '打开配乐' : '关闭配乐');
+    }
+    function start(){
+      if(started || muted) return;
+      started = true;
+      a.volume = 0;
+      const p = a.play();
+      if(p && p.then) p.then(() => fade(TARGET, 2600)).catch(() => { started = false; });
+    }
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, start, { passive: true }));
+    btn.addEventListener('click', () => {
+      muted = !muted; paint();
+      if(muted){ fade(0, 400); }
+      else { if(!started) start(); else { a.volume = 0; fade(TARGET, 900); } }
+    });
+    paint();
+  })();
+})();
+</script>
+</body>
+</html>

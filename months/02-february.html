@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>二月 · 时光刻痕</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* 二月：早春，樱花枝下望向花田和远山，天上有一只风筝。
+     背景是用动漫绘图模型生成的图片，上面飘着花瓣。室外有风，照片会轻轻摆动。 */
+  body[data-month="2"]{
+    --bg:#9ccbe4; --surface:#fffaf3; --line:#dccbc0;
+    --fg:#ffffff; --fg-dim:#ffffff;
+    --accent:#ffe2a8; --accent-2:#ffe2a8;
+    --slot-ink: #8a6a78;
+    --tag-bg: rgba(28,18,36,.5);
+    --text-shadow: 0 2px 12px rgba(16,12,30,.7);
+    --shadow-soft: 0 8px 24px rgba(20,14,40,.35);
+  }
+  .sharpen{ position: absolute; width: var(--zero); height: var(--zero); }
+  .paint{ filter: url(#sharpen); }
+</style>
+</head>
+<body data-month="2">
+<main class="stage">
+  <svg class="sharpen" aria-hidden="true"><filter id="sharpen"><feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.25 0 -0.25 2 -0.25 0 -0.25 0"/></filter></svg>
+  <canvas id="view" class="paint" aria-hidden="true"></canvas>
+
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="二月：早春的樱花枝下，花田上空有一只风筝。一张大照片和三张小照片">
+    <defs>
+      <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4ddd0"/></linearGradient>
+      <filter id="paperShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="4" dy="10" stdDeviation="10" flood-color="#2a1030" flood-opacity=".4"/></filter>
+      <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#2a1030" flood-opacity=".34"/></filter>
+    </defs>
+
+    <!-- 主体区：大照片，被风吹得向右掀，左下角翘起 -->
+    <g class="slot" data-index="main" transform="translate(435 480)">
+      <g class="sway" style="--tilt:7deg; animation-delay:-.9s">
+        <g filter="url(#paperShadow)">
+          <rect class="paper" x="-240" y="-180" width="480" height="360" rx="6"/>
+          <rect class="slot-target" x="-220" y="-160" width="440" height="290" fill="#fbe3e8"/>
+          <g class="slot-art">
+            <circle cx="-140" cy="-90" r="30" fill="#fff3d6" opacity=".95"/>
+            <path d="M-220 -30L-120 -100L-30 -50L80 -125L170 -60L220 -85V130H-220Z" fill="#f4c7d4" opacity=".75"/>
+            <path d="M-220 80Q-100 55 20 75T220 65V130H-220Z" fill="#b9dba0" opacity=".8"/>
+          </g>
+          <text y="162" text-anchor="middle" font-size="22" fill="#5d4e4e" font-family="KaiTi, STKaiti, serif">二月 · 把这一天晾进春风里</text>
+          <path d="M-240 180L-186 180L-240 130Z" fill="#2a3a4a" opacity=".14"/>
+          <path d="M-240 180L-190 180L-240 134Z" fill="url(#curl)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 挂载区：三张小照片，各自被风吹成不同角度 -->
+    <g class="slot" data-index="0" transform="translate(1150 450)">
+      <g class="sway" style="--tilt:10deg" filter="url(#cardShadow)">
+        <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+        <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+        <path d="M-100 158L-64 158L-100 126Z" fill="url(#curl)"/>
+      </g>
+    </g>
+    <g class="slot" data-index="1" transform="translate(1335 395)">
+      <g class="sway" style="--tilt:7deg; animation-delay:-1.3s" filter="url(#cardShadow)">
+        <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+        <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+        <path d="M-100 158L-64 158L-100 126Z" fill="url(#curl)"/>
+      </g>
+    </g>
+    <g class="slot" data-index="2" transform="translate(1490 440)">
+      <g class="sway" style="--tilt:11deg; animation-delay:-2.1s" filter="url(#cardShadow)">
+        <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+        <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+        <path d="M-100 158L-64 158L-100 126Z" fill="url(#curl)"/>
+      </g>
+    </g>
+  </svg>
+
+  <header class="month-tag">
+    <svg class="month-tag__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>
+    </svg>
+    <span class="month-tag__num">02</span>
+    <span class="month-tag__text"><span class="month-tag__zh">二月</span><span class="month-tag__en">February</span></span>
+  </header>
+
+  <section class="caption">
+    <h1 class="caption__title">春风把日子，<br>吹成<em>会飞的样子</em></h1>
+    <p class="caption__meta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+      立春 · 微风 <span class="caption__dot"></span> 3℃ ~ 12℃
+    </p>
+  </section>
+</main>
+
+<script src="../assets/bridge.js"></script>
+<script src="../assets/paint.js"></script>
+<script>
+/* 二月的场景：背景图铺满窗口，花瓣在图的前面飘落，照片被风吹得轻轻摆动。 */
+const W = 1600, H = 900, P = Paint, rnd = P.rng(20250202);
+const view = document.getElementById('view'), vx = view.getContext('2d');
+const [bg, b] = P.layer(W, H), [veil, v] = P.layer(W, H), [graded, gx] = P.layer(W, H);
+
+/* 花瓣的形状：带一个缺口，上浅下深 */
+function petal(size, blur, deep){
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'), m = size / 2;
+  x.translate(m, m); if(blur) x.filter = 'blur(' + blur + 'px)';
+  const g = x.createLinearGradient(0, -size * .45, 0, size * .45);
+  g.addColorStop(0, deep ? '#ffc4d8' : '#fff0f5');
+  g.addColorStop(.55, deep ? '#f58cb4' : '#ffb5ce');
+  g.addColorStop(1, deep ? '#e0608f' : '#ff9cc2');
+  x.fillStyle = g; x.beginPath();
+  x.moveTo(0, size * .44);
+  x.bezierCurveTo(-size * .46, size * .2, -size * .44, -size * .3, -size * .07, -size * .45);
+  x.lineTo(0, -size * .33); x.lineTo(size * .07, -size * .45);
+  x.bezierCurveTo(size * .44, -size * .3, size * .46, size * .2, 0, size * .44);
+  x.fill();
+  return c;
+}
+const PS = {};
+for(const l of ['far', 'mid', 'near']) for(const d of ['', 'Deep']) PS[l + d] = petal(l === 'near' ? 96 : 48, l === 'near' ? 9 : l === 'far' ? 1.5 : 0, d === 'Deep');
+const petals = [];
+for(const [layer, n, s0, s1, v0, v1, alpha] of [['far', 60, 4, 7, 34, 60, .7], ['mid', 80, 8, 14, 46, 84, .95], ['near', 16, 26, 46, 90, 150, .8]]){
+  for(let i = 0; i < n; i++) petals.push({
+    layer, bx: -60 + rnd() * 1720, y: -80 + rnd() * 1000, s: s0 + rnd() * (s1 - s0), v: v0 + rnd() * (v1 - v0),
+    sw: 24 + rnd() * 46, ph: rnd() * P.TAU, f: .25 + rnd() * .45, r: rnd() * 360, rs: (rnd() - .5) * 90,
+    q: rnd() * P.TAU, deep: rnd() < .3, o: alpha * (.6 + .4 * rnd())
+  });
+}
+
+/* 底部和四角压暗，让白色文字看得清 */
+(function shade(){
+  const g = v.createRadialGradient(W / 2, H * .46, H * .32, W / 2, H * .46, W * .74);
+  g.addColorStop(0, 'rgba(12,10,30,0)'); g.addColorStop(1, 'rgba(12,10,30,.4)');
+  v.fillStyle = g; v.fillRect(0, 0, W, H);
+  const gb = v.createLinearGradient(0, 500, 0, H);
+  gb.addColorStop(0, 'rgba(12,10,30,0)'); gb.addColorStop(.55, 'rgba(12,10,30,.2)'); gb.addColorStop(1, 'rgba(12,10,30,.56)');
+  v.fillStyle = gb; v.fillRect(0, 500, W, H - 500);
+})();
+
+let fit = { s: 1, x: 0, y: 0 };
+function resize(){
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  view.width = Math.round(innerWidth * dpr); view.height = Math.round(innerHeight * dpr);
+  fit = P.slice(view.width, view.height, W, H);
+}
+addEventListener('resize', resize); resize();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 被嵌进主页面、且不在屏幕里时不画；回到屏幕里再继续 */
+let last = performance.now(), queued = false;
+const awake = () => !(window.YB && window.YB.paused);
+function schedule(){
+  if(queued || !awake()) return;
+  queued = true;
+  requestAnimationFrame((t) => { queued = false; frame(t); });
+}
+if(window.YB) window.YB.onVisibility((on) => { if(on){ last = performance.now(); schedule(); } });
+function drawPetals(layer, now, dt){
+  for(const p of petals){
+    if(p.layer !== layer) continue;
+    p.y += p.v * dt; p.r += p.rs * dt;
+    if(p.y > 980){ p.y = -90; p.bx = -60 + Math.random() * 1720; }
+    const X = p.bx + Math.sin(now * .001 * p.f + p.ph) * p.sw, sz = p.s * fit.s;
+    vx.save(); vx.globalAlpha = p.o;
+    vx.translate(fit.x + X * fit.s, fit.y + p.y * fit.s); vx.rotate(p.r * Math.PI / 180);
+    vx.scale(.5 + .5 * Math.abs(Math.sin(now * .0012 * p.f + p.q)), 1);
+    vx.drawImage(PS[p.layer + (p.deep ? 'Deep' : '')], -sz, -sz, sz * 2, sz * 2);
+    vx.restore();
+  }
+}
+function frame(now){
+  if(!awake()) return;
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  vx.setTransform(1, 0, 0, 1, 0, 0); vx.globalAlpha = 1; vx.filter = 'none'; vx.globalCompositeOperation = 'source-over';
+  vx.drawImage(graded, fit.x, fit.y, W * fit.s, H * fit.s);
+  drawPetals('far', now, dt); drawPetals('mid', now, dt); drawPetals('near', now, dt);
+  P.bloom(vx, view.width, view.height, .06);
+  vx.drawImage(veil, fit.x, fit.y, W * fit.s, H * fit.s);
+  if(!still) schedule();
+}
+
+/* 背景：优先使用生成的背景图；图不存在时用一片天空渐变代替 */
+const bgImg = new Image();
+bgImg.onload = () => {
+  const s = Math.max(W / bgImg.width, H / bgImg.height);
+  b.imageSmoothingQuality = 'high';
+  b.drawImage(bgImg, (W - bgImg.width * s) / 2, (H - bgImg.height * s) / 2, bgImg.width * s, bgImg.height * s);
+  gx.drawImage(bg, 0, 0);
+  schedule();
+};
+bgImg.onerror = () => {
+  const g = b.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#6fb0dc'); g.addColorStop(1, '#cfe6ef');
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  gx.drawImage(bg, 0, 0);
+  schedule();
+};
+bgImg.src = '../assets/bg/02-february.jpg';
+</script>
+<script src="../assets/slots.js"></script>
+</body>
+</html>

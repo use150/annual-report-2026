@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>年度生涯报告 · 2026</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  /* 由整个页面负责滚动，每个章节占满一屏、一屏一停：
+     第一屏是封面，接着十二个月，最后是总结页。 */
+  html{ height: auto; overflow: auto; scroll-snap-type: y mandatory; }
+  body{ height: auto; min-height: 100%; overflow: visible; background: #0e0b18; }
+  .chapter{ position: relative; height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; }
+  .chapter iframe{ position: absolute; inset: var(--zero); width: 100%; height: 100%; border: var(--zero); display: block; }
+
+  /* 右侧的月份导航：看完总结页之后才出现 */
+  .rail{
+    position: fixed; top: 50%; right: var(--sp-4); transform: translateY(-50%); z-index: 5;
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    opacity: var(--opacity-hidden); pointer-events: none; transition: opacity var(--dur) var(--ease);
+  }
+  body.unlocked .rail{ opacity: var(--opacity-shown); pointer-events: auto; }
+  .rail button{
+    width: var(--sp-4); height: var(--sp-4); padding: var(--zero); border-radius: 50%; cursor: pointer;
+    border: var(--bw) solid rgba(255,255,255,.6); background: transparent;
+  }
+  .rail button.on, .rail button:hover{ background: #fff; }
+  .rail button:focus-visible{ outline: calc(var(--bw) * 2) solid #ffe2a8; outline-offset: var(--sp-1); }
+
+  /* 总结页 */
+  .summary{
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 25%, #2c2546, #0e0b18 72%);
+  }
+  .card{ width: min(720px, 84vw); color: #fff; }
+  .card__kicker{ margin: var(--zero); font-family: var(--font-serif); font-size: var(--fs-xl); color: #ffe2a8; letter-spacing: .3em; }
+  .card__title{ margin: var(--sp-2) var(--zero) var(--sp-6); font-family: var(--font-serif); font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.3; }
+  .card__text{ margin: var(--zero) var(--zero) var(--sp-4); font-family: var(--font-serif); font-size: var(--fs-xl); line-height: 1.8; color: rgba(255,255,255,.86); }
+  .card__text:last-of-type{ margin-bottom: var(--zero); }
+  [contenteditable="true"]{ cursor: text; border-radius: var(--radius); }
+  [contenteditable="true"]:focus{ outline: calc(var(--bw) * 2) dashed #ffe2a8; outline-offset: var(--sp-2); }
+
+  /* 手机竖着拿时，整个作品是横版构图，会裁掉两侧。
+     所以竖屏时直接盖一层提示，把手机横过来就自动进入全屏观看。 */
+  .rotate-gate{ display: none; }
+  @media (orientation: portrait) and (max-width: 900px){
+    .rotate-gate{
+      display: flex; position: fixed; inset: var(--zero); z-index: 20;
+      flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-6);
+      background: radial-gradient(ellipse at 50% 45%, #241c3e, #0a0714 70%);
+      color: #fff; text-align: center; padding: var(--sp-8);
+    }
+    .rotate-gate__phone{
+      width: 64px; height: 64px; color: #ffe2a8;
+      animation: tilt 2.4s ease-in-out infinite;
+    }
+    @keyframes tilt{
+      0%, 40%{ transform: rotate(0deg); }
+      60%, 100%{ transform: rotate(-90deg); }
+    }
+    @media (prefers-reduced-motion: reduce){ .rotate-gate__phone{ animation: none; } }
+    .rotate-gate p{ margin: var(--zero); font-family: var(--font-serif); font-size: var(--fs-lg); letter-spacing: .2em; color: #ffe2a8; }
+    .rotate-gate small{ font-size: var(--fs-sm); color: rgba(255,255,255,.5); letter-spacing: .1em; }
+    /* 提示层盖住时，下面的内容先藏起来，避免滑动卡顿 */
+    body > .flow, body > .rail, body > .admin-dock, body > .sound-dock, body > .admin{ visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+<div class="rotate-gate" id="rotateGate" role="status" aria-live="polite">
+  <svg class="rotate-gate__phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="7" y="2" width="10" height="20" rx="2"/>
+    <path d="M11 18h2"/>
+  </svg>
+  <p>请把手机横过来</p>
+  <small>这是一个横版的作品</small>
+</div>
+<main class="flow" id="flow">
+  <section class="chapter" id="cover" title="封面"><iframe id="coverFrame" src="cover.html" title="封面"></iframe></section>
+  <section class="chapter" data-month="1" title="一月"><iframe src="months/01-january.html" title="一月"></iframe></section>
+  <section class="chapter" data-month="2" title="二月"><iframe src="months/02-february.html" title="二月"></iframe></section>
+  <section class="chapter" data-month="3" title="三月"><iframe src="months/03-march.html" title="三月"></iframe></section>
+  <section class="chapter" data-month="4" title="四月"><iframe src="months/04-april.html" title="四月"></iframe></section>
+  <section class="chapter" data-month="5" title="五月"><iframe src="months/05-may.html" title="五月"></iframe></section>
+  <section class="chapter" data-month="6" title="六月"><iframe src="months/06-june.html" title="六月"></iframe></section>
+  <section class="chapter" data-month="7" title="七月"><iframe src="months/07-july.html" title="七月"></iframe></section>
+  <section class="chapter" data-month="8" title="八月"><iframe src="months/08-august.html" title="八月"></iframe></section>
+  <section class="chapter" data-month="9" title="九月"><iframe src="months/09-september.html" title="九月"></iframe></section>
+  <section class="chapter" data-month="10" title="十月"><iframe src="months/10-october.html" title="十月"></iframe></section>
+  <section class="chapter" data-month="11" title="十一月"><iframe src="months/11-november.html" title="十一月"></iframe></section>
+  <section class="chapter" data-month="12" title="十二月"><iframe src="months/12-december.html" title="十二月"></iframe></section>
+
+  <section class="chapter summary" id="summary" title="总结">
+    <div class="card">
+      <p class="card__kicker">2026</p>
+      <h2 class="card__title" id="sumTitle" contenteditable="true" spellcheck="false">这一年，十二个月</h2>
+      <p class="card__text" id="sumP1" contenteditable="true" spellcheck="false">有的月份阳光很好，有的月份下了雪。一个月一个月看下来，才发现每一步都算数。</p>
+      <p class="card__text" id="sumP2" contenteditable="true" spellcheck="false">新的一年，也请多关照。</p>
+    </div>
+  </section>
+</main>
+
+<nav class="rail" id="rail" aria-label="章节导航"></nav>
+
+<!-- 后台入口：最后一页右下角一小块，不显眼 -->
+<button class="admin-dock" id="adminDock" type="button" aria-label="设置"><span class="dock__dot"></span></button>
+
+<!-- 配乐：浏览器不允许网页自动出声，会在你第一次滚动或点击时淡入 -->
+<audio id="bgm" loop preload="auto" src="assets/audio/bgm.m4a"></audio>
+<button class="sound-dock" id="soundDock" type="button" aria-label="关闭配乐" aria-pressed="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9v6h4l5 4V5L8 9H4Z"/>
+    <g class="wave"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g>
+    <path class="slash" d="M16.5 9.5l5 5m0-5l-5 5"/>
+  </svg>
+</button>
+
+<!-- 后台面板：密码正确后才显示 -->
+<aside class="admin" id="adminPanels" aria-label="后台设置" hidden>
+  <h2>后台设置</h2>
+
+  <label for="nameInput">封面上的名字</label>
+  <input id="nameInput" type="text" value="小g" maxlength="16" autocomplete="off">
+  <p class="note">首页大标题显示“名字”加“年度生涯报告”。</p>
+
+  <hr>
+
+  <label for="monthPick">选择月份</label>
+  <select id="monthPick"></select>
+  <div id="photoRows"></div>
+  <p class="note">每个月的照片位：一张大照片、三张小照片。选图后立刻生效并自动保存。</p>
+
+  <hr>
+
+  <button class="btn" id="buildBtn" type="button">生成分享版</button>
+  <p class="note">生成一个网页文件，照片和文字都固定在里面，不能修改，可以直接发给别人。生成前请先把各个月份的照片放好。</p>
+  <p class="status" id="adminStatus" role="status" aria-live="polite"></p>
+  <p class="note" id="coverName" hidden>小g</p>
+</aside>
+
+<script src="assets/admin.js"></script>
+<script>
+/* 封面名字：后台改过之后，封面和总结页都会跟着变 */
+(function(){
+  const summary = document.getElementById('summary');
+  const cover = document.getElementById('cover');
+  const frames = {};
+  document.querySelectorAll('.chapter[data-month]').forEach((c) => { frames[c.dataset.month] = c.querySelector('iframe'); });
+  const rail = document.getElementById('rail');
+  const visible = {}, dots = {};
+
+  /* 导航：封面 + 十二个月 + 总结 */
+  const items = [{ el: cover, key: 'cover', label: '封面' }]
+    .concat(Array.from(document.querySelectorAll('.chapter[data-month]')).map((c) => ({ el: c, key: c.dataset.month, label: c.title })))
+    .concat([{ el: summary, key: 'summary', label: '总结' }]);
+  items.forEach((it) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', it.label);
+    if(it.key === 'cover' || it.key === 'summary') b.textContent = it.key === 'cover' ? '始' : '终';
+    b.addEventListener('click', () => it.el.scrollIntoView({ behavior: 'smooth' }));
+    rail.appendChild(b);
+    dots[it.key] = b;
+  });
+
+  function mark(key, on){
+    Object.keys(dots).forEach((k) => dots[k].classList.toggle('on', k === key && on));
+  }
+  function setVisible(month, on){
+    if(visible[month] === on) return;
+    visible[month] = on;
+    const f = frames[month];
+    if(f && f.contentWindow) f.contentWindow.postMessage({ type: 'yb:visible', on }, '*');
+    mark(month, on);
+  }
+  const coverFrame = document.getElementById('coverFrame');
+  let coverOn = true;
+  function cv(on){
+    if(coverOn === on) return;
+    coverOn = on;
+    if(coverFrame.contentWindow) coverFrame.contentWindow.postMessage({ type: 'yb:visible', on }, '*');
+    mark('cover', on);
+  }
+
+  /* 滚到总结页之后才解锁右侧导航，并记住这个状态 */
+  let unlocked = false;
+  function unlock(){
+    if(unlocked) return;
+    unlocked = true;
+    document.body.classList.add('unlocked');
+    try{
+      const r = indexedDB.open('yearbook2025', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => {
+        const d = r.result;
+        const meta = {}; /* 只更新 unlocked，其余字段由 admin.js 维护 */
+        const tx = d.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
+        const q = st.get('meta');
+        q.onsuccess = () => { const now = q.result || {}; now.unlocked = true; st.put(now, 'meta'); };
+      };
+    }catch(e){}
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const el = en.target, on = en.intersectionRatio >= .5;
+      if(el === cover) cv(on);
+      else if(el === summary){ mark('summary', on); if(en.intersectionRatio >= .6) unlock(); }
+      else if(el.dataset.month) setVisible(el.dataset.month, on);
+    });
+  }, { threshold: [.5, .6] });
+  document.querySelectorAll('.chapter').forEach((c) => io.observe(c));
+
+  /* 总结页的文字改动，交给后台一起保存 */
+  let t = 0;
+  ['sumTitle', 'sumP1', 'sumP2'].forEach((id) => {
+    document.getElementById(id).addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        try{
+          const r = indexedDB.open('yearbook2025', 1);
+          r.onsuccess = () => {
+            const d = r.result, tx = d.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
+            const q = st.get('meta');
+            q.onsuccess = () => {
+              const meta = q.result || {};
+              meta.summary = {
+                title: document.getElementById('sumTitle').innerHTML,
+                p1: document.getElementById('sumP1').innerHTML,
+                p2: document.getElementById('sumP2').innerHTML
+              };
+              st.put(meta, 'meta');
+            };
+          };
+        }catch(e){}
+      }, 400);
+    });
+  });
+})();
+
+/* 配乐：从封面开始，十二个月一直延着，循环播放。
+   浏览器不允许网页自动出声，所以等你第一次滚动或点击时淡入；右下角的小喇叭可以关掉。 */
+(function(){
+  const a = document.getElementById('bgm'), btn = document.getElementById('soundDock');
+  if(!a || !btn) return;
+  const TARGET = 0.34;
+  let muted = localStorage.getItem('yb:muted') === '1';
+  let started = false, raf = 0;
+
+  function fade(to, ms){
+    cancelAnimationFrame(raf);
+    const from = a.volume, t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / ms);
+      a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+      if(k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function paint(){
+    btn.classList.toggle('off', muted);
+    btn.setAttribute('aria-pressed', String(!muted));
+    btn.setAttribute('aria-label', muted ? '打开配乐' : '关闭配乐');
+  }
+  function start(){
+    if(started || muted) return;
+    started = true;
+    a.volume = 0;
+    const p = a.play();
+    if(p && p.then) p.then(() => fade(TARGET, 2600)).catch(() => { started = false; });
+  }
+  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach((ev) => {
+    addEventListener(ev, start, { passive: true });
+  });
+  btn.addEventListener('click', () => {
+    muted = !muted;
+    localStorage.setItem('yb:muted', muted ? '1' : '0');
+    paint();
+    if(muted){ fade(0, 400); }
+    else { if(!started) start(); else { a.volume = 0; fade(TARGET, 900); } }
+  });
+  a.addEventListener('error', () => { btn.hidden = true; });
+  paint();
+  /* 从后台生成分享版时，要把音乐一起带上，所以在这里留个接口 */
+  window.YB_AUDIO = a;
+})();

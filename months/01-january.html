@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一月 · 时光刻痕</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* 一月：温暖的房间，窗外是雪中的小镇。背景是用动漫绘图模型生成的图片，
+     上面飘着灯光附近的暖色光尘。室内没有风，照片是静止的。 */
+  body[data-month="1"]{
+    --bg:#1d2a3f; --surface:#fffaf3; --line:#dccbc0;
+    --fg:#ffffff; --fg-dim:#ffffff;
+    --accent:#ffe2a8; --accent-2:#ffe2a8;
+    --slot-ink: #8a6a5a;
+    --tag-bg: rgba(28,18,36,.5);
+    --text-shadow: 0 2px 12px rgba(16,12,30,.7);
+    --shadow-soft: 0 8px 24px rgba(20,14,40,.35);
+  }
+  .sharpen{ position: absolute; width: var(--zero); height: var(--zero); }
+  .paint{ filter: url(#sharpen); }
+</style>
+</head>
+<body data-month="1">
+<main class="stage">
+  <svg class="sharpen" aria-hidden="true"><filter id="sharpen"><feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.25 0 -0.25 2 -0.25 0 -0.25 0"/></filter></svg>
+  <canvas id="view" class="paint" aria-hidden="true"></canvas>
+
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="一月：温暖的房间里看窗外的雪，一张大照片和三张挂在绳上的小照片">
+    <defs>
+      <!-- 被风掀起的纸角 -->
+      <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4ddd0"/></linearGradient>
+      <filter id="paperShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="4" dy="10" stdDeviation="10" flood-color="#1a1030" flood-opacity=".45"/></filter>
+      <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#1a1030" flood-opacity=".38"/></filter>
+      <!-- 木夹：小照片用它夹在绳上 -->
+      <g id="pin">
+        <rect x="-7" y="-15" width="14" height="27" rx="3" fill="#e0c69e"/>
+        <rect x="-7" y="-15" width="14" height="5" rx="2.5" fill="#b89868"/>
+        <path d="M0 -10V10" stroke="#b89868" stroke-width="1.2"/>
+      </g>
+    </defs>
+
+    <!-- 主体区：大照片 -->
+    <g class="slot" data-index="main" transform="translate(435 480) rotate(-2)">
+      <g filter="url(#paperShadow)">
+        <rect class="paper" x="-240" y="-180" width="480" height="360" rx="6"/>
+        <rect class="slot-target" x="-220" y="-160" width="440" height="290" fill="#dfe8f2"/>
+        <g class="slot-art">
+          <circle cx="-140" cy="-90" r="30" fill="#fff6d8" opacity=".95"/>
+          <path d="M-220 -40L-120 -110L-30 -60L80 -135L170 -70L220 -95V130H-220Z" fill="#9fb8d6" opacity=".6"/>
+          <path d="M-220 70Q-100 45 20 65T220 55V130H-220Z" fill="#ffffff" opacity=".85"/>
+        </g>
+        <text y="162" text-anchor="middle" font-size="22" fill="#5d4e4e" font-family="KaiTi, STKaiti, serif">一月 · 把这一天留在雪里</text>
+        <path d="M-240 180L-186 180L-240 130Z" fill="#2a3a4a" opacity=".14"/>
+        <path d="M-240 180L-190 180L-240 134Z" fill="url(#curl)"/>
+      </g>
+    </g>
+
+    <!-- 挂载区：墙上一根麻绳，三张小照片夹在这里 -->
+    <path d="M1060 440Q1320 475 1590 412" fill="none" stroke="#5a3e30" stroke-width="1.6" opacity=".85"/>
+    <circle cx="1060" cy="440" r="4" fill="#3a2a22"/><circle cx="1590" cy="412" r="4" fill="#3a2a22"/>
+    <g class="slot" data-index="0" transform="translate(1155 453) rotate(-3)">
+      <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+      <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+      <use class="pin" href="#pin"/>
+    </g>
+    <g class="slot" data-index="1" transform="translate(1335 458) rotate(2)">
+      <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+      <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+      <use class="pin" href="#pin"/>
+    </g>
+    <g class="slot" data-index="2" transform="translate(1488 432) rotate(-2)">
+      <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+      <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+      <use class="pin" href="#pin"/>
+    </g>
+  </svg>
+
+  <header class="month-tag">
+    <svg class="month-tag__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 2v20M4 6l16 12M20 6L4 18M12 6l-2-2m2 2 2-2M12 18l-2 2m2-2 2 2"/>
+    </svg>
+    <span class="month-tag__num">01</span>
+    <span class="month-tag__text"><span class="month-tag__zh">一月</span><span class="month-tag__en">January</span></span>
+  </header>
+
+  <section class="caption">
+    <h1 class="caption__title">雪落下来的夜里，<br>屋里亮着<em>一盏灯</em></h1>
+    <p class="caption__meta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 2v20M4 6l16 12M20 6L4 18"/>
+      </svg>
+      寒潮 · 晴冷 <span class="caption__dot"></span> −5℃ ~ 2℃
+    </p>
+  </section>
+</main>
+
+<script src="../assets/bridge.js"></script>
+<script src="../assets/paint.js"></script>
+<script src="../assets/bg/01-january-mask.js"></script>
+<script>
+/* 一月的场景：背景图铺满窗口，上面飘着暖色的光尘，再压暗底部方便看文字。 */
+const W = 1600, H = 900, P = Paint, rnd = P.rng(20250101);
+const view = document.getElementById('view'), vx = view.getContext('2d');
+const [bg, b] = P.layer(W, H), [veil, v] = P.layer(W, H), [graded, gx] = P.layer(W, H);
+
+/* 光尘：两种颜色的柔光小点 */
+const DUST = [
+  P.glow(64, [[0,'rgba(255,226,170,.9)'],[.35,'rgba(255,214,150,.35)'],[1,'rgba(255,214,150,0)']]),
+  P.glow(64, [[0,'rgba(255,246,220,.9)'],[.35,'rgba(255,240,210,.3)'],[1,'rgba(255,240,210,0)']])
+];
+const motes = [];
+for(let i = 0; i < 120; i++) motes.push({
+  bx: -50 + rnd() * 1700, y: rnd() * 960, s: 3 + rnd() * 9, rise: 3 + rnd() * 9,
+  sw: 10 + rnd() * 26, ph: rnd() * P.TAU, f: .15 + rnd() * .3, o: .22 + rnd() * .5, k: rnd() < .5 ? 0 : 1
+});
+
+/* 窗外的雪：雪花只画在背景图里又亮又偏蓝的区域，这些区域就是窗外的天空和雪地 */
+const SNOW = P.glow(64, [[0,'rgba(255,255,255,.95)'],[.4,'rgba(255,255,255,.4)'],[1,'rgba(255,255,255,0)']]);
+const flakes = [];
+for(let i = 0; i < 260; i++) flakes.push({
+  bx: rnd() * 1700 - 50, y: rnd() * 960, s: 2 + rnd() * 5, v: 28 + rnd() * 50,
+  sw: 8 + rnd() * 22, ph: rnd() * P.TAU, f: .3 + rnd() * .5, o: .5 + rnd() * .5
+});
+const MW = 320, MH = 180, outside = new Uint8Array(MW * MH);
+/* 窗外区域在制作页面时就算好了，存在 01-january-mask.js 里，这里把它展开成网格 */
+(function readMask(){
+  let pos = 0, val = 0;
+  for(const run of window.JAN_MASK.split(',')){
+    const n = +run; outside.fill(val, pos, pos + n); pos += n; val = 1 - val;
+  }
+})();
+function isOutside(X, Y){
+  const cx = Math.max(0, Math.min(MW - 1, Math.round(X * MW / W)));
+  const cy = Math.max(0, Math.min(MH - 1, Math.round(Y * MH / H)));
+  return outside[cy * MW + cx];
+}
+
+/* 灯光的呼吸：墙上的灯和窗户透进来的光会慢慢明暗变化 */
+const GLOW = P.glow(520, [[0,'rgba(255,196,120,.5)'],[.4,'rgba(255,180,100,.14)'],[1,'rgba(255,180,100,0)']]);
+const LAMP = [1221, 208], SHAFT = [960, 345];
+
+/* 底部和四角压暗，让白色文字看得清 */
+(function shade(){
+  const g = v.createRadialGradient(W / 2, H * .46, H * .32, W / 2, H * .46, W * .74);
+  g.addColorStop(0, 'rgba(12,10,30,0)'); g.addColorStop(1, 'rgba(12,10,30,.42)');
+  v.fillStyle = g; v.fillRect(0, 0, W, H);
+  const gb = v.createLinearGradient(0, 500, 0, H);
+  gb.addColorStop(0, 'rgba(12,10,30,0)'); gb.addColorStop(.55, 'rgba(12,10,30,.24)'); gb.addColorStop(1, 'rgba(12,10,30,.66)');
+  v.fillStyle = gb; v.fillRect(0, 500, W, H - 500);
+})();
+
+let fit = { s: 1, x: 0, y: 0 };
+function resize(){
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  view.width = Math.round(innerWidth * dpr); view.height = Math.round(innerHeight * dpr);
+  fit = P.slice(view.width, view.height, W, H);
+}
+addEventListener('resize', resize); resize();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 被嵌进主页面、且不在屏幕里时不画；回到屏幕里再继续 */
+let last = performance.now(), queued = false;
+const awake = () => !(window.YB && window.YB.paused);
+function schedule(){
+  if(queued || !awake()) return;
+  queued = true;
+  requestAnimationFrame((t) => { queued = false; frame(t); });
+}
+if(window.YB) window.YB.onVisibility((on) => { if(on){ last = performance.now(); schedule(); } });
+function frame(now){
+  if(!awake()) return;
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  vx.setTransform(1, 0, 0, 1, 0, 0); vx.globalAlpha = 1; vx.filter = 'none'; vx.globalCompositeOperation = 'source-over';
+  vx.drawImage(graded, fit.x, fit.y, W * fit.s, H * fit.s);
+  for(const m of motes){
+    m.y -= m.rise * dt;
+    if(m.y < -30){ m.y = 930; m.bx = -50 + Math.random() * 1700; }
+    const X = m.bx + Math.sin(now * .001 * m.f + m.ph) * m.sw, sz = m.s * fit.s;
+    vx.globalAlpha = m.o * (.7 + .3 * Math.sin(now * .0012 * m.f + m.ph));
+    vx.drawImage(DUST[m.k], fit.x + X * fit.s - sz, fit.y + m.y * fit.s - sz, sz * 2, sz * 2);
+  }
+  vx.globalAlpha = 1;
+  for(const f of flakes){
+    f.y += f.v * dt;
+    if(f.y > 960){ f.y = -20; f.bx = -50 + Math.random() * 1700; }
+    const X = f.bx + Math.sin(now * .001 * f.f + f.ph) * f.sw;
+    if(!isOutside(X, f.y)) continue;
+    const sz = f.s * fit.s;
+    vx.globalAlpha = f.o;
+    vx.drawImage(SNOW, fit.x + X * fit.s - sz, fit.y + f.y * fit.s - sz, sz * 2, sz * 2);
+  }
+  vx.globalCompositeOperation = 'lighter';
+  vx.globalAlpha = .2 + .08 * Math.sin(now * .00055);
+  vx.drawImage(GLOW, fit.x + (LAMP[0] - 260) * fit.s, fit.y + (LAMP[1] - 260) * fit.s, 520 * fit.s, 520 * fit.s);
+  vx.globalAlpha = .14 + .06 * Math.sin(now * .00038 + 1.7);
+  vx.drawImage(GLOW, fit.x + (SHAFT[0] - 380) * fit.s, fit.y + (SHAFT[1] - 380) * fit.s, 760 * fit.s, 760 * fit.s);
+  vx.globalAlpha = 1; vx.globalCompositeOperation = 'source-over';
+  P.bloom(vx, view.width, view.height, .06);
+  vx.drawImage(veil, fit.x, fit.y, W * fit.s, H * fit.s);
+  if(!still) schedule();
+}
+
+/* 背景：优先使用生成的背景图；图不存在时用一片夜色渐变代替 */
+const bgImg = new Image();
+bgImg.onload = () => {
+  const s = Math.max(W / bgImg.width, H / bgImg.height);
+  b.imageSmoothingQuality = 'high';
+  b.drawImage(bgImg, (W - bgImg.width * s) / 2, (H - bgImg.height * s) / 2, bgImg.width * s, bgImg.height * s);
+  gx.drawImage(bg, 0, 0);
+  schedule();
+};
+bgImg.onerror = () => {
+  const g = b.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#15243d'); g.addColorStop(1, '#2a3550');
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  gx.drawImage(bg, 0, 0);
+  schedule();
+};
+bgImg.src = '../assets/bg/01-january.jpg';
+</script>
+<script src="../assets/slots.js"></script>
+</body>
+</html>

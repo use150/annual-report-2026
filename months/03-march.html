@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>三月 · 时光刻痕</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* 三月：樱花树下。背景优先使用 assets/bg/03-march.jpg；
+     没有背景图时，用 canvas 程序绘制一个樱花场景。花瓣、光效、照片叠在背景上。
+     画面底部压暗，所以文字用白色。 */
+  body[data-month="3"]{
+    --bg:#2f7fc8; --surface:#fffaf3; --line:#dccbc0;
+    --fg:#ffffff; --fg-dim:#ffffff;
+    --accent:#ffe2a8; --accent-2:#ffe2a8;
+    --slot-ink: #8a6a78;
+    --tag-bg: rgba(28,18,36,.5);
+    --text-shadow: 0 2px 12px rgba(24,12,40,.65);
+    --shadow-soft: 0 8px 24px rgba(40,20,60,.3);
+  }
+  /* 用背景图时，画面里不一定有树枝，所以不画绳子和木夹，照片做成悬浮的卡片 */
+  body.has-bg .string, body.has-bg .pin{ opacity: 0; }
+  /* 用背景图时给整幅画面加一层轻微锐化，让花瓣纹理更清楚 */
+  .sharpen{ position: absolute; width: var(--zero); height: var(--zero); }
+  body.has-bg .paint{ filter: url(#sharpen); }
+</style>
+</head>
+<body data-month="3">
+<main class="stage">
+  <svg class="sharpen" aria-hidden="true"><filter id="sharpen"><feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.25 0 -0.25 2 -0.25 0 -0.25 0"/></filter></svg>
+  <canvas id="view" class="paint" aria-hidden="true"></canvas>
+
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="三月：樱花树下，花瓣慢慢洒落。一张大照片和三张小照片挂在画面里">
+    <defs>
+      <!-- 被风掀起的纸角 -->
+      <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4ddd0"/></linearGradient>
+      <filter id="paperShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="4" dy="10" stdDeviation="10" flood-color="#2a1030" flood-opacity=".42"/></filter>
+      <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#2a1030" flood-opacity=".35"/></filter>
+      <!-- 木夹：程序绘制的场景里，照片用它夹在绳上 -->
+      <g id="pin">
+        <rect x="-7" y="-15" width="14" height="27" rx="3" fill="#e0c69e"/>
+        <rect x="-7" y="-15" width="14" height="5" rx="2.5" fill="#b89868"/>
+        <path d="M0 -10V10" stroke="#b89868" stroke-width="1.2"/>
+      </g>
+    </defs>
+
+    <!-- 主体区：大照片（被风吹得向右掀，左下角翘起） -->
+    <g class="slot" data-index="main" transform="translate(435 459)">
+      <path class="string" d="M0 -127V-14" stroke="#4a2c3a" stroke-width="1.4" opacity=".8"/>
+      <g class="sway" style="--tilt:8deg; animation-delay:-.9s">
+        <g filter="url(#paperShadow)">
+          <rect class="paper" x="-240" y="8" width="480" height="360" rx="6"/>
+          <rect class="slot-target" x="-220" y="28" width="440" height="290" fill="#fbe3e8"/>
+          <g class="slot-art">
+            <circle cx="-140" cy="95" r="30" fill="#fff3d6" opacity=".9"/>
+            <path d="M-220 250Q-100 190 20 240T220 215V318H-220Z" fill="#f4c7d4" opacity=".75"/>
+            <path d="M-220 292Q-100 268 20 286T220 278V318H-220Z" fill="#b9dba0" opacity=".7"/>
+          </g>
+          <text y="352" text-anchor="middle" font-size="22" fill="#5d4e4e" font-family="KaiTi, STKaiti, serif">三月 · 花瓣落在照片上</text>
+          <path d="M-240 368L-186 368L-240 318Z" fill="#2a3a4a" opacity=".14"/>
+          <path d="M-240 368L-190 368L-240 322Z" fill="url(#curl)"/>
+        </g>
+      </g>
+      <use class="pin" href="#pin"/>
+    </g>
+
+    <!-- 挂载区：三张小照片，各自被风吹成不同角度 -->
+    <g class="slot" data-index="0" transform="translate(1150 470)">
+      <path class="string" d="M0 -208V-14" stroke="#4a2c3a" stroke-width="1.4" opacity=".8"/>
+      <g class="sway" style="--tilt:10deg" filter="url(#cardShadow)">
+        <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+        <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+        <path d="M-100 158L-64 158L-100 126Z" fill="url(#curl)"/>
+      </g>
+      <use class="pin" href="#pin"/>
+    </g>
+    <g class="slot" data-index="1" transform="translate(1335 405)">
+      <path class="string" d="M0 -149V-14" stroke="#4a2c3a" stroke-width="1.4" opacity=".8"/>
+      <g class="sway" style="--tilt:7deg; animation-delay:-1.3s" filter="url(#cardShadow)">
+        <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+        <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+        <path d="M-100 158L-64 158L-100 126Z" fill="url(#curl)"/>
+      </g>
+      <use class="pin" href="#pin"/>
+    </g>
+    <g class="slot" data-index="2" transform="translate(1490 445)">
+      <path class="string" d="M0 -197V-14" stroke="#4a2c3a" stroke-width="1.4" opacity=".8"/>
+      <g class="sway" style="--tilt:11deg; animation-delay:-2.1s" filter="url(#cardShadow)">
+        <rect class="slot-frame" x="-100" y="8" width="200" height="150" rx="6"/>
+        <path class="slot-plus" d="M0 76V60M-8 68H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <text class="slot-label" y="104" text-anchor="middle" font-size="14" fill="currentColor">挂一张照片</text>
+        <path d="M-100 158L-64 158L-100 126Z" fill="url(#curl)"/>
+      </g>
+      <use class="pin" href="#pin"/>
+    </g>
+  </svg>
+
+  <header class="month-tag">
+    <svg class="month-tag__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="7.5" r="2.6"/><circle cx="16.3" cy="10.6" r="2.6"/><circle cx="14.6" cy="15.7" r="2.6"/><circle cx="9.4" cy="15.7" r="2.6"/><circle cx="7.7" cy="10.6" r="2.6"/>
+    </svg>
+    <span class="month-tag__num">03</span>
+    <span class="month-tag__text"><span class="month-tag__zh">三月</span><span class="month-tag__en">March</span></span>
+  </header>
+
+  <section class="caption">
+    <h1 class="caption__title">风一吹，<br>整个春天都<em>开了花</em></h1>
+    <p class="caption__meta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="12" cy="7.5" r="2.6"/><circle cx="16.3" cy="10.6" r="2.6"/><circle cx="14.6" cy="15.7" r="2.6"/><circle cx="9.4" cy="15.7" r="2.6"/><circle cx="7.7" cy="10.6" r="2.6"/>
+      </svg>
+      春分 · 晴 <span class="caption__dot"></span> 8℃ ~ 18℃
+    </p>
+  </section>
+</main>
+
+<script src="../assets/bridge.js"></script>
+<script src="../assets/paint.js"></script>
+<script>
+/* 三月的场景。背景图与程序画面都按 1600×900 铺满窗口，花瓣和压暗层叠在上面。 */
+const W = 1600, H = 900, P = Paint, rnd = P.rng(20250303);
+const view = document.getElementById('view'), vx = view.getContext('2d');
+const [bg, b] = P.layer(W, H), [fg, f] = P.layer(W, H), [veil, v] = P.layer(W, H), [graded, gx] = P.layer(W, H);
+const SUN = [900, 150];
+
+/* ---------- 用到的基本形状 ---------- */
+function blossom(size, petal, core){
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'), m = size / 2;
+  for(let k = 0; k < 5; k++){
+    x.save(); x.translate(m, m); x.rotate(k * P.TAU / 5);
+    const g = x.createRadialGradient(0, -size * .2, size * .03, 0, -size * .2, size * .27);
+    g.addColorStop(0, core); g.addColorStop(.55, petal); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.beginPath(); x.ellipse(0, -size * .2, size * .19, size * .25, 0, 0, P.TAU); x.fill();
+    x.restore();
+  }
+  return c;
+}
+function petal(size, blur, deep){
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'), m = size / 2;
+  x.translate(m, m); if(blur) x.filter = 'blur(' + blur + 'px)';
+  const g = x.createLinearGradient(0, -size * .45, 0, size * .45);
+  g.addColorStop(0, deep ? '#ffc4d8' : '#ffe6ef');
+  g.addColorStop(.55, deep ? '#ee5f98' : '#ff9fc4');
+  g.addColorStop(1, deep ? '#cf3f7a' : '#ff86b3');
+  x.fillStyle = g; x.beginPath();
+  x.moveTo(0, size * .44);
+  x.bezierCurveTo(-size * .46, size * .2, -size * .44, -size * .3, -size * .07, -size * .45);
+  x.lineTo(0, -size * .33); x.lineTo(size * .07, -size * .45);
+  x.bezierCurveTo(size * .44, -size * .3, size * .46, size * .2, 0, size * .44);
+  x.fill();
+  return c;
+}
+const S = {
+  back:  blossom(40, 'rgba(198,92,150,.96)', 'rgba(238,158,200,1)'),
+  mid:   blossom(40, 'rgba(246,134,184,.96)', 'rgba(255,220,238,1)'),
+  front: blossom(48, 'rgba(255,176,210,.96)', 'rgba(255,248,252,1)'),
+  halo:  P.glow(64, [[0,'rgba(255,246,250,.9)'],[.4,'rgba(255,214,232,.35)'],[1,'rgba(255,214,232,0)']]),
+  shade: P.glow(200, [[0,'rgba(96,26,86,.65)'],[1,'rgba(96,26,86,0)']]),
+  base:  P.glow(200, [[0,'rgba(228,128,176,.75)'],[.6,'rgba(228,128,176,.35)'],[1,'rgba(228,128,176,0)']]),
+  petal: petal(48, 0, false)
+};
+const FLARE = [[.55, 26, 'rgba(255,190,215,.22)'], [1.1, 54, 'rgba(170,225,255,.14)'], [1.6, 16, 'rgba(255,236,180,.24)'], [2.1, 70, 'rgba(255,200,225,.11)']]
+  .map(([t, r, col]) => [t, r, P.glow(r * 2, [[0, col], [.6, col], [1, 'rgba(0,0,0,0)']])]);
+const PATCH = P.glow(680, [[0,'rgba(255,246,180,.2)'],[.5,'rgba(255,246,180,.06)'],[1,'rgba(255,246,180,0)']]);
+
+/* ---------- 没有背景图时，用程序画一个樱花场景 ---------- */
+const B1 = [[70,330],[300,250],[500,300],[760,250]], B2 = [[760,250],[1020,200],[1200,215],[1580,190]];
+const limb = [];
+for(let t = 0; t <= 1.0001; t += 1/90) limb.push(P.bezier(B1, t));
+for(let t = 1/90; t <= 1.0001; t += 1/90) limb.push(P.bezier(B2, t));
+const lut = new Float32Array(W + 1);
+for(const [X, Y] of limb){ const i = Math.round(X); if(i >= 0 && i <= W) lut[i] = Y; }
+for(let i = 1; i <= W; i++) if(!lut[i]) lut[i] = lut[i - 1];
+const limbY = X => lut[Math.round(P.clamp(X, 0, W))];
+const HANG = [435, 1170, 1330, 1490].map(X => [X, limbY(X) + 54]);
+
+function paintScene(){
+  /* 天空与太阳 */
+  const g = b.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#2a76c2'); g.addColorStop(.34, '#4f9fe0'); g.addColorStop(.56, '#8cc8ee');
+  g.addColorStop(.76, '#cfe8f2'); g.addColorStop(.9, '#f6e4cc'); g.addColorStop(1, '#f3d9bc');
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  b.globalCompositeOperation = 'lighter';
+  b.drawImage(P.glow(900, [[0,'rgba(255,248,220,.8)'],[.1,'rgba(255,238,196,.34)'],[.32,'rgba(255,220,170,.08)'],[1,'rgba(255,210,160,0)']]), SUN[0] - 450, SUN[1] - 450);
+  b.drawImage(P.glow(200, [[0,'#fffdf5'],[.16,'rgba(255,250,220,.85)'],[1,'rgba(255,240,200,0)']]), SUN[0] - 100, SUN[1] - 100);
+  b.globalCompositeOperation = 'source-over';
+
+  /* 云：一团一团，顶部受光发白，越往下越偏蓝灰 */
+  const k = 3, cw = Math.ceil(W / k), ch = Math.ceil(H / k), [c, x] = P.layer(cw, ch);
+  const img = x.createImageData(cw, ch), d = img.data, dens = new Float32Array(cw * ch);
+  for(let j = 0; j < ch; j++){
+    const y = j * k, band = Math.exp(-(((y - 480) / 110) ** 2));
+    for(let i = 0; i < cw; i++){
+      const n = P.fbm(i * k * .0034, y * .006, 5) * (.5 + .5 * band);
+      dens[j * cw + i] = P.clamp((n - .48) * 7, 0, 1);
+    }
+  }
+  for(let i = 0; i < cw; i++){
+    let depth = 1e9;
+    for(let j = 0; j < ch; j++){
+      const o = j * cw + i, a = dens[o], X = i * k, y = j * k;
+      depth = a > .04 ? depth + k : 0;
+      const lit = P.clamp(1 - depth / 150, 0, 1) * .8 + .2 * a;
+      const warm = Math.exp(-((X - SUN[0]) ** 2 + (y - SUN[1]) ** 2) / 60000);
+      const p = o * 4;
+      d[p] = 255 - (1 - lit) * 110 + 10 * warm;
+      d[p + 1] = 250 - (1 - lit) * 95;
+      d[p + 2] = 244 - (1 - lit) * 50 - 25 * warm;
+      d[p + 3] = 255 * a * a * (3 - 2 * a);
+    }
+  }
+  x.putImageData(img, 0, 0);
+  b.imageSmoothingQuality = 'high'; b.drawImage(c, 0, 0, W, H);
+
+  /* 远山 */
+  const [hc, hx] = P.layer(W, H);
+  for(const [top, bottom, base, amp, seed] of [['#bcd6ee','#8fb4dd',590,46,1], ['#8fc9c4','#63a99e',632,38,2], ['#6cb877','#3f9156',678,30,3]]){
+    const hg = hx.createLinearGradient(0, base - amp, 0, base + amp + 40);
+    hg.addColorStop(0, top); hg.addColorStop(1, bottom);
+    hx.beginPath(); hx.moveTo(0, H);
+    for(let X = 0; X <= W; X += 10) hx.lineTo(X, base + (P.fbm(X * .0022 + seed * 7.3, seed * 3.1, 4) - .5) * amp * 2);
+    hx.lineTo(W, H); hx.closePath(); hx.fillStyle = hg; hx.fill();
+  }
+  const hz = hx.createLinearGradient(0, 560, 0, 720);
+  hz.addColorStop(0, 'rgba(255,240,222,.55)'); hz.addColorStop(1, 'rgba(255,240,222,0)');
+  hx.fillStyle = hz; hx.fillRect(0, 560, W, 160);
+  b.filter = 'blur(2.5px)'; b.drawImage(hc, 0, 0); b.filter = 'none';
+
+  /* 草地与落花 */
+  const lg = b.createLinearGradient(0, 700, 0, H);
+  lg.addColorStop(0, '#8fd468'); lg.addColorStop(.45, '#57b04a'); lg.addColorStop(1, '#2c7a36');
+  b.fillStyle = lg; b.fillRect(0, 690, W, H - 690);
+  b.globalCompositeOperation = 'lighter';
+  for(const [X, Y, r] of [[300, 790, 340], [820, 860, 380], [1320, 780, 300], [1560, 880, 260]]) b.drawImage(PATCH, X - r, Y - r, r * 2, r * 2);
+  b.globalCompositeOperation = 'source-over';
+  for(let i = 0; i < 520; i++){
+    const X = rnd() * W, Y = 700 + rnd() * 200, s = 5 + rnd() * 6;
+    b.save(); b.translate(X, Y); b.rotate(rnd() * P.TAU); b.globalAlpha = .5 + .45 * rnd();
+    b.drawImage(S.petal, -s, -s * .8, s * 2, s * 1.6); b.restore();
+  }
+
+  /* 树干与枝条 */
+  const [tc, tx] = P.layer(W, H), trunk = [];
+  for(let t = 0; t <= 1.0001; t += 1/40) trunk.push(P.bezier([[40,910],[-10,700],[10,500],[70,330]], t));
+  P.taper(tx, trunk, 170, 50, '#2c1a26');
+  const half = Math.round(limb.length / 2);
+  P.taper(tx, limb.slice(0, half), 34, 18, '#341f2b');
+  P.taper(tx, limb.slice(half - 1), 18, 7, '#341f2b');
+  for(const i of [14, 40, 66, 100, 128, 156]){
+    const p = limb[i], dx = (rnd() - .5) * 160, dy = -(130 + rnd() * 80), pts = [];
+    for(let t = 0; t <= 1.0001; t += 1/16) pts.push(P.bezier([p, [p[0] + dx * .2, p[1] + dy * .4], [p[0] + dx * .7, p[1] + dy * .85], [p[0] + dx, p[1] + dy]], t));
+    P.taper(tx, pts, 11, 2.5, '#341f2b');
+  }
+  for(const [hx2, hy] of HANG){
+    const p = limbY(hx2), pts = [];
+    for(let t = 0; t <= 1.0001; t += 1/10) pts.push(P.bezier([[hx2, p], [hx2 + 16, p + 18], [hx2 - 6, p + 36], [hx2, hy + 6]], t));
+    P.taper(tx, pts, 6, 2, '#341f2b');
+  }
+  b.filter = 'blur(.6px)'; b.drawImage(tc, 0, 0); b.filter = 'none';
+
+  /* 樱花：六千多朵，分前后两层，靠近太阳的更亮 */
+  const [back, bx] = P.layer(W, H), spots = [], bases = [];
+  for(let n = 0; n < 6400;){
+    const X = -40 + rnd() * 1680, Y = -70 + rnd() * 430, dd = limbY(X) - Y;
+    let dens2 = dd >= 0 ? (dd < 240 ? .98 : .98 * (1 - (dd - 240) / 120)) : .12 * P.fbm(X * .01 + 5, Y * .01, 3);
+    dens2 *= P.clamp((P.fbm(X * .0035, Y * .0035 + 3, 4) - .33) * 5, 0, 1);
+    const ds = Math.hypot(X - SUN[0], Y - SUN[1]);
+    dens2 *= P.clamp((ds - 60) / 120, 0, 1) * (.7 + .3 * (1 - X / W));
+    if(rnd() > dens2) continue;
+    n++;
+    const kk = rnd();
+    spots.push([X, Y, kk < .45 ? 5 + rnd() * 5 : kk < .8 ? 8 + rnd() * 8 : 12 + rnd() * 11, kk, ds]);
+    if(n % 12 === 0) bases.push([X, Y, 60 + rnd() * 70]);
+  }
+  for(let i = 0; i < 70; i++){
+    const X = rnd() * W, Y = limbY(X) - 40 - rnd() * 160, r = 50 + rnd() * 70;
+    bx.drawImage(S.shade, X - r, Y - r, r * 2, r * 2);
+  }
+  for(const [X, Y, r] of bases) bx.drawImage(S.base, X - r, Y - r, r * 2, r * 2);
+  spots.sort((p, q) => p[2] - q[2]);
+  for(const [X, Y, s, kk] of spots) if(kk < .45) bx.drawImage(S.back, X - s, Y - s, s * 2, s * 2);
+  b.filter = 'blur(1.6px)'; b.drawImage(back, 0, 0); b.filter = 'none';
+  for(const [X, Y, s, kk, ds] of spots){
+    if(kk < .45) continue;
+    if(ds < 280 && rnd() < .7){ b.globalCompositeOperation = 'lighter'; b.globalAlpha = .45; b.drawImage(S.halo, X - s * 2.2, Y - s * 2.2, s * 4.4, s * 4.4); b.globalAlpha = 1; b.globalCompositeOperation = 'source-over'; }
+    b.drawImage(kk < .8 ? S.mid : S.front, X - s, Y - s, s * 2, s * 2);
+  }
+
+  /* 光：闪星、光柱、镜头光斑 */
+  b.save(); b.globalCompositeOperation = 'lighter'; b.strokeStyle = '#fff'; b.lineCap = 'round'; b.lineWidth = 1.5;
+  for(let i = 0; i < 16; i++){
+    const X = 300 + rnd() * 1200, Y = 20 + rnd() * 300, r = 6 + rnd() * 14;
+    b.beginPath(); b.moveTo(X - r, Y); b.lineTo(X + r, Y); b.moveTo(X, Y - r); b.lineTo(X, Y + r); b.stroke();
+    b.drawImage(S.halo, X - r, Y - r, r * 2, r * 2);
+  }
+  for(let i = 0; i < 12; i++){
+    const a = Math.PI * (.12 + .76 * i / 11), w = .018 + rnd() * .022, len = 760 + rnd() * 300;
+    const rg = b.createRadialGradient(SUN[0], SUN[1], 0, SUN[0], SUN[1], len);
+    rg.addColorStop(0, 'rgba(255,246,220,.26)'); rg.addColorStop(.5, 'rgba(255,240,210,.09)'); rg.addColorStop(1, 'rgba(255,240,210,0)');
+    b.fillStyle = rg; b.beginPath(); b.moveTo(SUN[0], SUN[1]);
+    b.lineTo(SUN[0] + Math.cos(a - w) * len, SUN[1] + Math.sin(a - w) * len);
+    b.lineTo(SUN[0] + Math.cos(a + w) * len, SUN[1] + Math.sin(a + w) * len);
+    b.closePath(); b.fill();
+  }
+  const len = Math.hypot(100, 300), ux = -100 / len, uy = 300 / len;
+  for(const [t, r, spr] of FLARE) b.drawImage(spr, SUN[0] + ux * len * t - r, SUN[1] + uy * len * t - r);
+  b.restore();
+
+  /* 镜头最前面的花：很大、很虚，只留在一角 */
+  const [fc2, fx2] = P.layer(W, H);
+  for(const [cx, cy, n] of [[90, 30, 70], [1540, 40, 60], [20, 480, 34]]){
+    for(let i = 0; i < n; i++){
+      const X = cx + (rnd() - .5) * 440, Y = cy + (rnd() - .5) * 360, s = 16 + rnd() * 26;
+      fx2.drawImage(rnd() < .5 ? S.front : S.mid, X - s, Y - s, s * 2, s * 2);
+    }
+  }
+  f.filter = 'blur(16px)'; f.drawImage(fc2, 0, 0); f.filter = 'none';
+}
+
+/* ---------- 四角和底部的压暗：让白色文字看得清 ---------- */
+(function shade(){
+  const g = v.createRadialGradient(W / 2, H * .46, H * .3, W / 2, H * .46, W * .72);
+  g.addColorStop(0, 'rgba(16,8,40,0)'); g.addColorStop(1, 'rgba(16,8,40,.5)');
+  v.fillStyle = g; v.fillRect(0, 0, W, H);
+  const gb = v.createLinearGradient(0, 500, 0, H);
+  gb.addColorStop(0, 'rgba(12,16,36,0)'); gb.addColorStop(.55, 'rgba(12,16,36,.22)'); gb.addColorStop(1, 'rgba(12,16,36,.62)');
+  v.fillStyle = gb; v.fillRect(0, 600, W, H - 600);
+})();
+
+/* ---------- 飘落的花瓣：远、中、近三层，近的最大最虚 ---------- */
+const PS = {};
+for(const l of ['far', 'mid', 'near']) for(const d of ['', 'Deep']) PS[l + d] = petal(l === 'near' ? 96 : 48, l === 'near' ? 9 : l === 'far' ? 1.5 : 0, d === 'Deep');
+const petals = [];
+for(const [layer, n, s0, s1, v0, v1, alpha] of [['far', 150, 4, 7, 34, 60, .7], ['mid', 160, 8, 14, 46, 84, .95], ['near', 30, 26, 46, 90, 150, .8]]){
+  for(let i = 0; i < n; i++) petals.push({
+    layer, bx: -60 + rnd() * 1720, y: -80 + rnd() * 1000, s: s0 + rnd() * (s1 - s0), v: v0 + rnd() * (v1 - v0),
+    sw: 24 + rnd() * 46, ph: rnd() * P.TAU, f: .25 + rnd() * .45, r: rnd() * 360, rs: (rnd() - .5) * 90,
+    q: rnd() * P.TAU, deep: rnd() < .3, o: alpha * (.6 + .4 * rnd())
+  });
+}
+let fit = { s: 1, x: 0, y: 0 };
+function drawPetals(layer, now, dt){
+  for(const p of petals){
+    if(p.layer !== layer) continue;
+    p.y += p.v * dt; p.r += p.rs * dt;
+    if(p.y > 980){ p.y = -90; p.bx = -60 + Math.random() * 1720; }
+    const X = p.bx + Math.sin(now * .001 * p.f + p.ph) * p.sw, sz = p.s * fit.s;
+    vx.save(); vx.globalAlpha = p.o;
+    vx.translate(fit.x + X * fit.s, fit.y + p.y * fit.s); vx.rotate(p.r * Math.PI / 180);
+    vx.scale(.5 + .5 * Math.abs(Math.sin(now * .0012 * p.f + p.q)), 1);
+    vx.drawImage(PS[p.layer + (p.deep ? 'Deep' : '')], -sz, -sz, sz * 2, sz * 2);
+    vx.restore();
+  }
+}
+
+/* ---------- 每一帧：背景、花瓣、前景虚化的花、泛光、压暗 ---------- */
+function resize(){
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  view.width = Math.round(innerWidth * dpr); view.height = Math.round(innerHeight * dpr);
+  fit = P.slice(view.width, view.height, W, H);
+}
+addEventListener('resize', resize); resize();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 被嵌进主页面、且不在屏幕里时不画；回到屏幕里再继续 */
+let last = performance.now(), queued = false;
+const awake = () => !(window.YB && window.YB.paused);
+function schedule(){
+  if(queued || !awake()) return;
+  queued = true;
+  requestAnimationFrame((t) => { queued = false; frame(t); });
+}
+if(window.YB) window.YB.onVisibility((on) => { if(on){ last = performance.now(); schedule(); } });
+function frame(now){
+  if(!awake()) return;
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  vx.setTransform(1, 0, 0, 1, 0, 0); vx.globalAlpha = 1; vx.filter = 'none'; vx.globalCompositeOperation = 'source-over';
+  vx.drawImage(graded, fit.x, fit.y, W * fit.s, H * fit.s);
+  drawPetals('far', now, dt); drawPetals('mid', now, dt);
+  vx.drawImage(fg, fit.x, fit.y, W * fit.s, H * fit.s);
+  drawPetals('near', now, dt);
+  P.bloom(vx, view.width, view.height, document.body.classList.contains('has-bg') ? .06 : .2);
+  vx.drawImage(veil, fit.x, fit.y, W * fit.s, H * fit.s);
+  if(!still) schedule();
+}
+
+/* ---------- 背景来源：有背景图就用背景图，没有就用程序绘制 ---------- */
+/* 用生成的背景图时不再调色、只留很淡的泛光，花瓣减半：图本身已经够鲜艳、有光晕 */
+function ready(){
+  if(document.body.classList.contains('has-bg')){
+    gx.drawImage(bg, 0, 0);
+    for(let i = petals.length - 1; i >= 0; i--) if(i % 2) petals.splice(i, 1);
+  } else {
+    gx.filter = 'saturate(1.2) contrast(1.05)'; gx.drawImage(bg, 0, 0); gx.filter = 'none';
+  }
+  schedule();
+}
+const bgImg = new Image();
+bgImg.onload = () => {
+  const s = Math.max(W / bgImg.width, H / bgImg.height);
+  b.imageSmoothingQuality = 'high';
+  b.drawImage(bgImg, (W - bgImg.width * s) / 2, (H - bgImg.height * s) / 2, bgImg.width * s, bgImg.height * s);
+  document.body.classList.add('has-bg');
+  ready();
+};
+bgImg.onerror = () => { paintScene(); ready(); };
+bgImg.src = '../assets/bg/03-march.jpg';
+</script>
+<script src="../assets/slots.js"></script>
+</body>
+</html>

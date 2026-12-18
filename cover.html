@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>年度生涯报告</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  /* 封面：黑底上的星点，名字和“年度生涯报告”慢慢浮现。
+     名字由后台通过消息传进来；单独打开时显示“小g”。 */
+  body[data-cover="1"]{ --bg:#0a0714; --fg:#fff; --accent:#ffe2a8; }
+  .cover{
+    position: absolute; inset: var(--zero); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(ellipse at 50% 38%, #241c3e 0%, #0a0714 62%);
+  }
+  .cover__year{ margin: var(--zero); font-family: var(--font-serif); font-size: var(--fs-lg); letter-spacing: .6em; color: rgba(255,255,255,.55); }
+  .cover__name{
+    margin: var(--sp-4) var(--zero) var(--sp-2); font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(56px, 9vw, 132px); line-height: 1.1; color: #fff;
+    text-shadow: 0 0 42px rgba(255,226,168,.45), 0 0 12px rgba(255,226,168,.3);
+    letter-spacing: .08em;
+  }
+  .cover__title{
+    margin: var(--sp-2) var(--zero) var(--zero); font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(20px, 2.4vw, 34px); letter-spacing: .5em; color: var(--accent);
+  }
+  .cover__line{ width: min(360px, 40vw); height: 1px; margin: var(--sp-8) auto var(--zero); background: linear-gradient(90deg, transparent, rgba(255,226,168,.7), transparent); }
+  .cover__hint{ margin-top: var(--sp-8); font-size: var(--fs-sm); letter-spacing: .4em; color: rgba(255,255,255,.45); }
+</style>
+</head>
+<body data-cover="1">
+<main class="stage">
+  <canvas id="view" class="paint" aria-hidden="true"></canvas>
+  <div class="cover">
+    <p class="cover__year">2026</p>
+    <h1 class="cover__name" id="name">小g</h1>
+    <p class="cover__title">年度生涯报告</p>
+    <div class="cover__line"></div>
+    <p class="cover__hint">向下滚动，回到这一年</p>
+  </div>
+</main>
+
+<script src="../assets/paint.js"></script>
+<script>
+/* 封面上的星点：缓慢闪烁，像夜里的星星 */
+(function(){
+  const W = 1600, H = 900, P = Paint, rnd = P.rng(2025);
+  const view = document.getElementById('view'), vx = view.getContext('2d');
+  const STAR = P.glow(48, [[0,'rgba(255,255,255,.95)'],[.35,'rgba(220,230,255,.35)'],[1,'rgba(220,230,255,0)']]);
+  const WARM = P.glow(48, [[0,'rgba(255,226,168,.95)'],[.35,'rgba(255,214,150,.35)'],[1,'rgba(255,214,150,0)']]);
+  const stars = [];
+  for(let i = 0; i < 200; i++) stars.push({
+    x: rnd() * W, y: rnd() * H, s: 1 + rnd() * 2.6, ph: rnd() * P.TAU, f: .2 + rnd() * .6,
+    k: rnd() < .3 ? 1 : 0, o: .3 + rnd() * .6
+  });
+  let fit = { s: 1, x: 0, y: 0 };
+  function resize(){
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    view.width = Math.round(innerWidth * dpr); view.height = Math.round(innerHeight * dpr);
+    fit = P.slice(view.width, view.height, W, H);
+  }
+  addEventListener('resize', resize); resize();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last = performance.now(), queued = false;
+  const awake = () => !(window.YB && window.YB.paused);
+  function schedule(){
+    if(queued || !awake()) return;
+    queued = true;
+    requestAnimationFrame((t) => { queued = false; frame(t); });
+  }
+  if(window.YB) window.YB.onVisibility((on) => { if(on){ last = performance.now(); schedule(); } });
+  function frame(now){
+    if(!awake()) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    vx.setTransform(1, 0, 0, 1, 0, 0); vx.globalAlpha = 1; vx.filter = 'none'; vx.globalCompositeOperation = 'source-over';
+    vx.clearRect(0, 0, view.width, view.height);
+    vx.globalCompositeOperation = 'lighter';
+    for(const s of stars){
+      s.y -= 2 * dt; if(s.y < -20){ s.y = 920; s.x = Math.random() * W; }
+      const sz = s.s * fit.s;
+      vx.globalAlpha = s.o * (.3 + .7 * Math.abs(Math.sin(now * .001 * s.f + s.ph)));
+      vx.drawImage(s.k ? WARM : STAR, fit.x + s.x * fit.s - sz, fit.y + s.y * fit.s - sz, sz * 2, sz * 2);
+    }
+    vx.globalAlpha = 1; vx.globalCompositeOperation = 'source-over';
+    P.bloom(vx, view.width, view.height, .12);
+    if(!still) schedule();
+  }
+  schedule();
+
+  /* 名字：后台会通过消息发过来，单独打开时保持“小g” */
+  addEventListener('message', (e) => {
+    const d = e.data || {};
+    if(d.type === 'yb:name' && d.name) document.getElementById('name').textContent = d.name;
+    if(d.type === 'yb:visible'){
+      if(window.YB) window.YB.paused = !d.on;
+      if(d.on){ last = performance.now(); schedule(); }
+    }
+  });
+  if(parent !== window) addEventListener('load', () => parent.postMessage({ type: 'yb:coverReady' }, '*'));
+})();
+</script>
+</body>
+</html>

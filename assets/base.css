@@ -1,0 +1,286 @@
+/* 《时光刻痕》共用样式：design token 唯一来源，各月份只覆盖 --accent */
+
+:root{
+  --bg: #0b0d10; --surface: #14171c; --line: #23272e;
+  --fg: #e8eaed; --fg-dim: #9aa3ad;
+  --accent: #a8d8ea; --accent-2: #f0b46a;
+  --radius: 10px; --radius-lg: 16px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 20px; --fs-xl: 28px;
+  --fs-title: 44px; --fs-caption: 18px;
+  --bw: 1px; --zero: 0px;
+  --opacity-hidden: 0; --opacity-shown: 1;
+  --dock-size: 22px; --admin-w: 520px;
+  --admin-bg: rgba(12, 9, 24, .96);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, .45);
+  --shadow-text: 0 2px 8px rgba(0, 0, 0, .6);
+  --text-shadow: var(--shadow-text);   /* 亮墙月份可覆盖为 none */
+  --tag-bg: rgba(20, 23, 28, .72);     /* 月份标签底色，亮墙月份覆盖为浅色 */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --dur: 180ms;
+  --font: ui-sans-serif, system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-serif: "KaiTi", "STKaiti", "Noto Serif SC", "Songti SC", serif;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: var(--zero);
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+/* ---------- 舞台 ---------- */
+.stage{
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+.scene{
+  position: absolute;
+  inset: var(--zero);
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* 手绘风的场景画布：垫在最底层，照片和文字叠在它上面 */
+.paint{
+  position: absolute;
+  inset: var(--zero);
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.particles{
+  position: absolute;
+  inset: var(--zero);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- 月份标签（左上角） ---------- */
+.month-tag{
+  position: absolute;
+  top: var(--sp-8);
+  left: var(--sp-8);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--tag-bg);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-soft);
+}
+.month-tag__num{
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: var(--text-shadow);
+}
+.month-tag__text{
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.month-tag__zh{
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+.month-tag__en{
+  font-size: var(--fs-xs);
+  letter-spacing: .3em;
+  color: var(--fg-dim);
+  text-transform: uppercase;
+}
+.month-tag__icon{
+  width: var(--fs-xl);
+  height: var(--fs-xl);
+  color: var(--accent);
+  flex: none;
+}
+
+/* ---------- 文案区（右侧） ---------- */
+.caption{
+  position: absolute;
+  right: var(--sp-8);
+  bottom: var(--sp-8);
+  max-width: 40%;
+  text-align: right;
+  text-shadow: var(--text-shadow);
+}
+.caption__title{
+  margin: var(--zero);
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--fg);
+}
+.caption__title em{
+  font-style: normal;
+  color: var(--accent);
+}
+.caption__meta{
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  font-size: var(--fs-caption);
+  color: var(--fg-dim);
+}
+.caption__meta svg{
+  width: var(--fs-lg);
+  height: var(--fs-lg);
+  color: var(--accent-2);
+}
+.caption__dot{
+  width: var(--sp-1);
+  height: var(--sp-1);
+  border-radius: 50%;
+  background: var(--fg-dim);
+}
+
+/* ---------- 下滑提示 ---------- */
+.scroll-hint{
+  position: absolute;
+  left: 50%;
+  bottom: var(--sp-6);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-sm);
+  letter-spacing: .2em;
+  color: var(--fg-dim);
+  border-radius: var(--radius);
+}
+.scroll-hint svg{
+  width: var(--fs-md);
+  height: var(--fs-md);
+}
+
+/* ---------- 照片占位（SVG 内由各月自行绘制，此处仅备弹窗） ---------- */
+.lightbox{
+  border: var(--bw) solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--zero);
+  background: transparent;
+  max-width: 92vw;
+  max-height: 92vh;
+}
+.lightbox::backdrop{
+  background: rgba(11, 13, 16, .7);
+  backdrop-filter: blur(8px);
+}
+.lightbox:focus-visible{
+  outline: calc(var(--bw) * 2) solid var(--accent);
+  outline-offset: var(--sp-1);
+}
+
+/* ---------- 照片挂载位：主体大图与小照片位共用（各月在 SVG 内绘制） ---------- */
+.paper{ fill: var(--surface); }
+.slot{ cursor: pointer; outline: none; }
+.slot-frame{
+  fill: var(--surface); stroke: var(--line); stroke-width: var(--bw);
+  stroke-dasharray: 5 4; transition: stroke var(--dur) var(--ease);
+}
+.slot-plus, .slot-label{
+  color: var(--slot-ink, var(--fg-dim)); font-family: var(--font-serif);
+  transition: opacity var(--dur) var(--ease);
+}
+.slot:hover .slot-frame, .slot:focus-visible .slot-frame{ stroke: var(--accent); }
+.slot:focus-visible .slot-frame{ stroke-width: calc(var(--bw) * 2); }
+.slot.has-photo .slot-plus, .slot.has-photo .slot-label, .slot.has-photo .slot-art{ opacity: 0; }
+.slot-photo{ filter: drop-shadow(0 var(--sp-1) var(--sp-2) rgba(0, 0, 0, .12)); }
+/* 初版里照片只能从后台挂，页面内不显示上传入口 */
+.slot{ cursor: default; }
+.slot:focus-visible .slot-frame{ stroke: var(--accent); stroke-width: calc(var(--bw) * 2); }
+/* 挂上照片后，鼠标移上去出现的移除按钮（分享版不提供，初版也改由后台移除，这里只保留样式） */
+.slot-remove{ opacity: 0; cursor: pointer; transition: opacity var(--dur) var(--ease); outline: none; }
+.slot.has-photo:hover .slot-remove, .slot-remove:focus-visible{ opacity: 1; }
+.slot-remove:focus-visible circle{ stroke: var(--accent); stroke-width: var(--bw); }
+/* 文字可以修改时的提示 */
+.yb-edit{ cursor: text; border-radius: var(--radius); }
+.yb-edit:focus{ outline: calc(var(--bw) * 2) dashed var(--accent); outline-offset: var(--sp-2); }
+
+/* ---------- 后台入口：总结页右下角一小块，不显眼 ---------- */
+.admin-dock{
+  position: fixed; right: var(--sp-2); bottom: var(--sp-2); z-index: 8;
+  width: var(--dock-size); height: var(--dock-size); padding: var(--zero);
+  border: var(--zero); background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: .28; transition: opacity var(--dur) var(--ease);
+}
+.admin-dock:hover, .admin-dock:focus-visible{ opacity: .9; }
+.admin-dock:focus-visible{ outline: var(--bw) solid var(--accent); outline-offset: var(--zero); }
+.admin-dock .dock__dot{ width: var(--sp-2); height: var(--sp-2); border-radius: 50%; background: rgba(255,255,255,.5); }
+.admin-dock.in .dock__dot{ background: var(--accent); }
+
+/* ---------- 配乐开关：右下角，比后台入口稍高、不显眼 ---------- */
+.sound-dock{
+  position: fixed; right: var(--sp-2); bottom: calc(var(--dock-size) + var(--sp-4)); z-index: 8;
+  width: var(--dock-size); height: var(--dock-size); padding: var(--zero);
+  border: var(--zero); background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.55); opacity: .5; transition: opacity var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.sound-dock:hover, .sound-dock:focus-visible{ opacity: 1; color: #fff; }
+.sound-dock:focus-visible{ outline: var(--bw) solid var(--accent); outline-offset: var(--zero); }
+.sound-dock svg{ width: 100%; height: 100%; }
+.sound-dock.off{ color: rgba(255,255,255,.3); }
+.sound-dock.off .wave{ display: none; }
+.sound-dock.off .slash{ display: block; }
+.sound-dock .slash{ display: none; }
+.admin{
+  position: fixed; top: var(--zero); right: var(--zero); bottom: var(--zero); z-index: 9;
+  width: var(--admin-w); max-width: 92vw; padding: var(--sp-6);
+  background: var(--admin-bg); border-left: var(--bw) solid var(--line);
+  color: var(--fg); overflow-y: auto; box-shadow: -12px 0 40px rgba(0, 0, 0, .5);
+}
+.admin[hidden]{ display: none; }
+.admin h2{ margin: var(--zero) var(--zero) var(--sp-4); font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-lg); }
+.admin label{ display: block; margin: var(--sp-4) var(--zero) var(--sp-2); font-size: var(--fs-sm); color: var(--fg-dim); }
+.admin input[type="text"], .admin select{
+  width: 100%; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius);
+  border: var(--bw) solid var(--line); background: var(--surface); color: var(--fg); font-size: var(--fs-md);
+}
+.admin input[type="text"]:focus-visible, .admin select:focus-visible{ outline: var(--bw) solid var(--accent); }
+.prow{ display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--zero); border-bottom: var(--bw) solid rgba(255,255,255,.08); }
+.prow__label{ flex: none; width: 72px; font-size: var(--fs-sm); color: var(--fg-dim); }
+.prow__thumb{ flex: 1; height: 48px; display: flex; align-items: center; }
+.prow__thumb img{ max-height: 48px; max-width: 100%; border-radius: var(--sp-1); }
+.prow__thumb i{ font-size: var(--fs-xs); color: var(--fg-dim); font-style: normal; }
+.btn2{
+  flex: none; padding: var(--sp-1) var(--sp-3); border-radius: var(--radius); cursor: pointer;
+  border: var(--bw) solid var(--line); background: transparent; color: var(--fg); font-size: var(--fs-sm);
+}
+.btn2:hover{ border-color: var(--accent); color: var(--accent); }
+.btn2:focus-visible{ outline: var(--bw) solid var(--accent); }
+.admin .btn{ width: 100%; margin-top: var(--sp-6); padding: var(--sp-3) var(--zero); font-size: var(--fs-md); }
+.admin .note, .admin .status{ font-size: var(--fs-xs); }
+.admin hr{ margin: var(--sp-6) var(--zero); border: var(--zero); border-top: var(--bw) solid var(--line); }
+
+/* 室外月份：挂在绳上的照片被风吹得轻轻摆动（--tilt 为该照片的基础倾角） */
+.sway{
+  --tilt: 7deg;
+  transform-box: fill-box; transform-origin: 50% var(--zero);
+  animation: sway 2.6s ease-in-out infinite alternate;
+}
+@keyframes sway{
+  from{ transform: rotate(calc(var(--tilt) - 1.6deg)); }
+  to{ transform: rotate(calc(var(--tilt) + 1.6deg)); }
+}
+@media (prefers-reduced-motion: reduce){
+  .sway{ animation: none; transform: rotate(var(--tilt)); }
+}
